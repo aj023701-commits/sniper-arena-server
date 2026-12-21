@@ -1,0 +1,15 @@
+# Blueprint do Render — deploy em 1 clique no plano grátis (sem cartão)
+# No Render: New > Blueprint > conecte este repositório. Ele lê este arquivo sozinho.
+services:
+  - type: web
+    name: sniper-arena-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: FILL_WITH_BOTS
+        value: "1" # 1 = bots preenchem as vagas até 8; 0 = só humanos
